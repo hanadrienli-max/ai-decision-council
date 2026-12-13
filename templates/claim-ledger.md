@@ -1,6 +1,6 @@
 # Claim Ledger
 
-> Maintained by the Chair. Every **load-bearing** claim (one that could change the decision) gets a row. No row with status *Unverified* may be used as decision evidence.
+> Maintained by the Chair. Start from the locked [Fact Baseline](fact-baseline.md) and add whatever is introduced after the gate. Every **load-bearing** claim (one that could change the decision) gets a row. No row with status *Unverified* may be used as decision evidence.
 
 | # | Claim | Raised by (seat or anonymous label) | Primary source (URL) | Source date | Evidence tier | Chair status | Note / boundary |
 |---|---|---|---|---|---|---|---|

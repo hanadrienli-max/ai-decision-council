@@ -14,13 +14,13 @@ Paste [`prompts/01-grill-me-alignment.md`](prompts/01-grill-me-alignment.md) int
 
 **An audit-grade protocol for high-stakes decisions: stop trusting one AI, and stop trusting a vote that nobody checked.**
 
-Ask three chatbots the same question and you will often get three confident answers. Averaging them does not give you the truth; it gives you a *consensus*. AI Decision Council is a protocol (plus ready-to-install agent skills and copy-paste prompts) that turns several real, different AI models into a council with an **independent, non-voting Chair** who audits the facts before anyone is allowed to vote.
+Ask three chatbots the same question and you will often get three confident answers. Averaging them does not give you the truth; it gives you a *consensus*. AI Decision Council is a protocol (plus ready-to-install agent skills and copy-paste prompts) that turns several real, different AI models into a council with an **independent, non-voting Chair** who never hands the seats their facts, referees the disputed ones, and audits everything before anyone is allowed to vote.
 
 - **Free web chats, your own accounts.** The council seats are the free web versions of ChatGPT, Claude, Gemini, DeepSeek and Manus (or any 3+ chatbots you choose). No paid API keys are required by the protocol.
 - **Your privacy stays with you.** You sign in yourself. Prompts sent to outside models are de-identified by rule; bank and payment details are never shared.
 - **Works as a skill or as plain text.** Install it as an agent skill, or just copy-paste the prompts in [`prompts/`](prompts/).
 
-> Status: v0.1, a protocol and prompt pack, not a software product. See [Limitations](#limitations-read-this).
+> Status: v0.2, a protocol and prompt pack, not a software product. See [Limitations](#limitations-read-this).
 
 ---
 
@@ -31,11 +31,12 @@ Multi-model councils are not new. [karpathy/llm-council](https://github.com/karp
 | Layer | What it adds |
 |---|---|
 | **1. Need alignment first** | Before any model is consulted, `grill-me` separates the user's *underlying need* from the *surface request*, and lists every **bridge assumption (H1…Hn)** that connects the two. |
-| **2. Independent, non-voting Chair** | The Chair moderates, verifies disputed facts from **primary sources**, keeps a **claim ledger**, and audits the verdict. The Chair never votes and never takes a seat. |
-| **3. Five-tier evidence rubric** | Every factual claim carries a source link, a date and one of five tags: `Independent Benchmark` / `Single Test` / `Vendor Claim` / `First-Principles Inference` / `Unverified`. Unverified claims cannot carry a decision. |
-| **4. Anti-sycophancy checks** | Round 1 is blind. Every change of mind is logged with its reason; groundless conformity is rejected. |
-| **5. Proposition-by-proposition supermajority** | Each actionable proposition is voted on separately (e.g. ≥ 4/5). Minority dissent is preserved in the verdict, and "Not Passed" is a valid outcome. |
-| **6. Honest coverage** | Every verdict ends with *Coverage Boundaries & Unverified Items*. Missing seats are logged, never silently substituted. |
+| **2. Independent, non-voting Chair** | The Chair moderates, arbitrates disputed facts from **primary sources**, keeps a **claim ledger**, and audits the verdict. The Chair never votes and never takes a seat. |
+| **3. Zero-prefeed facts, then a fact gate** | The Chair never feeds prices, specs or policy text into Round 1 (that would anchor every seat on one search). Each seat looks the facts up itself, with sources. A **Fact-Exchange & Fact-Consensus Gate** then swaps the facts anonymously, settles disputes from primary sources and locks one shared **Fact Baseline** *before* any debate. Fact disagreements get resolved; only trade-offs get debated. |
+| **4. Five-tier evidence rubric** | Every factual claim carries a source link, a date and one of five tags: `Independent Benchmark` / `Single Test` / `Vendor Claim` / `First-Principles Inference` / `Unverified`. Unverified claims cannot carry a decision. |
+| **5. Anti-sycophancy checks** | Round 1 is blind. Every change of mind is logged with its reason; groundless conformity is rejected. |
+| **6. Proposition-by-proposition supermajority** | Each actionable proposition is voted on separately (e.g. ≥ 4/5). Minority dissent is preserved in the verdict, and "Not Passed" is a valid outcome. |
+| **7. Honest coverage** | Every verdict ends with *Coverage Boundaries & Unverified Items*. Missing seats are logged, never silently substituted. |
 
 Every load-bearing claim goes into a ledger with a source, a date and an evidence tier. Claims the Chair cannot verify are blocked from the verdict:
 
@@ -46,17 +47,18 @@ Every load-bearing claim goes into a ledger with a source, a date and an evidenc
 ```mermaid
 flowchart TD
     A[User decision] --> B[Grill-me alignment<br/>underlying need + hard constraints<br/>+ bridge assumptions H1..Hn]
-    B -->|user confirms baseline| C[Unified Brief]
+    B -->|user confirms baseline| C[Unified Brief<br/>user's own facts only, no external specs or prices]
     C --> D1[Seat 1]
     C --> D2[Seat 2]
     C --> D3[Seat 3]
     C --> D4[Seat 4]
     C --> D5[Seat 5]
-    D1 & D2 & D3 & D4 & D5 --> E[Round 1: independent blind review]
-    E --> F[Chair fact-check from primary sources<br/>claim ledger + 5-tier evidence]
-    F --> G[Anonymous cross-examination<br/>max 3 rounds, sycophancy check]
-    G --> H[Verdict audit<br/>bridge assumptions tested, red team,<br/>pre-mortem, coverage matrix]
-    H -->|audit fails| F
+    D1 & D2 & D3 & D4 & D5 --> E[Round 1: blind review<br/>each seat searches the web itself<br/>and returns a sourced Fact Sheet]
+    E --> G0[Fact-Exchange & Fact-Consensus Gate<br/>anonymous fact swap, disputes arbitrated<br/>from primary sources, Fact Baseline locked]
+    G0 -->|every seat accepts the baseline| G[Round 2: anonymous cross-examination<br/>max 3 rounds, sycophancy check]
+    G --> H[Verdict audit: claim ledger re-verified,<br/>bridge assumptions tested, red team,<br/>pre-mortem, coverage matrix]
+    H -->|audit fails| G
+    H -->|new decisive fact| G0
     H -->|audit passes| I[Proposition-by-proposition<br/>supermajority vote - Chair never votes]
     I --> J[Verdict + minority dissent<br/>+ coverage boundaries + next steps]
 ```
@@ -77,7 +79,7 @@ Compared on what each project's README documents (checked 2026-12-13; stars are 
 | [vaddisrinivas/tab-council](https://github.com/vaddisrinivas/tab-council) | Chrome extension | Your open AI tabs | Yes | Critique rounds | Judge role | Not documented | Not documented | Ratify / Veto |
 | [cyberxuan-XBX/crossexam](https://github.com/cyberxuan-XBX/crossexam) | Protocol + CLI | CLI agents, API, or web-chat via clipboard | Sealed claims | Cross-examination with evidence | Moderator | Claims verified by running commands | Not documented | Disagreement table |
 | [harshilmathur/autodecision](https://github.com/harshilmathur/autodecision) | Claude skill | Sub-agent personas | Yes | Yes | Judge | Web research for grounding | User reviews assumptions before running | Ranges, sensitivity analysis |
-| **This project** | Protocol + skills + prompts | Real models via free web chats, your own accounts | Yes | Yes | **Chair never votes, audits primary sources** | **Claim ledger + 5-tier evidence** | **H1…Hn verified, then frame is broken if they fail** | **Per-proposition ≥ 4/5, dissent preserved** |
+| **This project** | Protocol + skills + prompts | Real models via free web chats, your own accounts | Yes | Yes | **Chair never votes; arbitrates disputed facts from primary sources** | **Seats research independently (zero-prefeed), shared Fact Baseline locked before debate, claim ledger + 5-tier evidence** | **H1…Hn verified, then frame is broken if they fail** | **Per-proposition ≥ 4/5, dissent preserved** |
 
 Where others are stronger: if you want a polished app, use one of the apps above. If you want browser automation, see the extensions. If you want executable verification of code claims, see CrossExam. This project is intentionally text-first.
 
@@ -89,10 +91,10 @@ Where others are stronger: if you want a polished app, use one of the apps above
 
 1. Open 3–5 free chatbots in separate tabs, signed in with your own accounts.
 2. Run [`prompts/01-grill-me-alignment.md`](prompts/01-grill-me-alignment.md) in any one assistant to produce your **Unified Brief** ([`templates/unified-brief.md`](templates/unified-brief.md)).
-3. Paste [`prompts/02-round1-blind-brief.md`](prompts/02-round1-blind-brief.md) + your brief into each seat **separately**.
-4. Verify decisive facts yourself (or with an assistant acting as Chair) and fill in [`templates/claim-ledger.md`](templates/claim-ledger.md).
-5. Anonymise Round 1 answers and run [`prompts/03-round2-anonymous-crossexam.md`](prompts/03-round2-anonymous-crossexam.md).
-6. Run the audit in [`prompts/04-chair-verdict-audit.md`](prompts/04-chair-verdict-audit.md).
+3. Paste [`prompts/02-round1-blind-brief.md`](prompts/02-round1-blind-brief.md) + your brief into each seat **separately**, web search on. Put **no** external prices, specs or policy text in the brief: each seat looks them up itself.
+4. Run the **fact gate**, [`prompts/02b-fact-exchange-consensus.md`](prompts/02b-fact-exchange-consensus.md): swap the seats' fact sheets anonymously, settle disputes from primary sources, lock the [`templates/fact-baseline.md`](templates/fact-baseline.md), and get every seat to accept it.
+5. Only then anonymise the Round 1 answers and run [`prompts/03-round2-anonymous-crossexam.md`](prompts/03-round2-anonymous-crossexam.md).
+6. Run the audit in [`prompts/04-chair-verdict-audit.md`](prompts/04-chair-verdict-audit.md) and fill in [`templates/claim-ledger.md`](templates/claim-ledger.md).
 7. Collect votes with [`prompts/05-proposition-vote.md`](prompts/05-proposition-vote.md) and tally them in [`templates/vote-tally.md`](templates/vote-tally.md).
 
 A full worked example is in [`examples/worked-example-local-vs-saas.md`](examples/worked-example-local-vs-saas.md) (entirely fictional).
@@ -123,12 +125,12 @@ Default panel: ChatGPT, Claude, Gemini, DeepSeek, Manus (free web versions). You
 
 ```text
 README.md                              this file
-PROTOCOL.md                            the full 11-clause operating protocol
+PROTOCOL.md                            the full 12-clause operating protocol
 skills/getting-started/SKILL.md        2-minute onboarding
 skills/grill-me/SKILL.md               pre-council need alignment + bridge assumptions
 skills/ai-decision-council-protocol/   the Chair's operating protocol as a skill
-prompts/                               five copy-paste prompts for manual use
-templates/                             unified brief, claim ledger, vote tally
+prompts/                               copy-paste prompts 01-05 plus 02b (fact gate); see prompts/README.md
+templates/                             unified brief, fact baseline, claim ledger, vote tally
 examples/                              fully fictional end-to-end worked example
 assets/                                README visuals (and make_cards.py that generates them)
 CONTRIBUTING.md                        how to contribute

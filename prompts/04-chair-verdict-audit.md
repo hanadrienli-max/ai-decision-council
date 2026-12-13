@@ -8,10 +8,10 @@
 ```text
 You are the non-voting Chair of a decision council. You do not hold a seat. Audit the material below.
 
-INPUTS: the Unified Brief, all Round 1 and Round 2 positions, and the sycophancy log.
+INPUTS: the Unified Brief, the locked Fact Baseline, all Round 1 and Round 2 positions, and the sycophancy log.
 <<< PASTE >>>
 
-Step 1. CLAIM LEDGER. List every load-bearing factual claim. For each, fetch the PRIMARY source yourself (official pricing page, spec sheet, regulation text, original study) and record: claim, source URL, source date, evidence tier [Independent Benchmark / Single Test / Vendor Claim / First-Principles Inference / Unverified], status [Verified / Contradicted / Unverified]. No unverified claim may be used as decision evidence.
+Step 1. CLAIM LEDGER. Start from the locked Fact Baseline, then list every load-bearing factual claim (including anything introduced after the gate). For each, re-fetch the PRIMARY source yourself (official pricing page, spec sheet, regulation text, original study) and record: claim, source URL, source date, evidence tier [Independent Benchmark / Single Test / Vendor Claim / First-Principles Inference / Unverified], status [Verified / Contradicted / Unverified]. No unverified claim may be used as decision evidence.
 
 Step 2. BRIDGE ASSUMPTIONS. For each H1..Hn: test it against the verified facts and state its boundary conditions. If one fails or shifts, say what better path the user's UNDERLYING NEED now allows, even if it abandons the original surface request.
 

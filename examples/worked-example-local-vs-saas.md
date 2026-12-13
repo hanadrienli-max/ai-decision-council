@@ -37,11 +37,25 @@ The user confirmed this baseline before any model was consulted.
 
 ## 2. Round 1: independent blind review (summary)
 
-All five seats received the identical brief. Outcome: **4 of 5 seats leaned "buy" (a 4–1 blind consensus)**, anchored on privacy and on a total-cost argument that ignored power, upkeep and resale; **1 seat leaned "don't buy yet"**. Every seat was required to answer *"Which category of alternative path are we missing?"*. Missing categories named: **hybrid (local only for restricted recordings)**, **pay-per-use cloud GPU**, **negotiating an annual price cap with the vendor**, **reusing existing laptops**.
+All five seats received the identical brief. The brief held **no external facts**: no SaaS price, no hardware prices or specs, no benchmark data. It carried only what the team itself supplied (its own usage export and contract terms) plus the bare option names the team had mentioned. Each seat searched the web on its own and ended its answer with a sourced **Fact Sheet**. Outcome: **4 of 5 seats leaned "buy" (a 4–1 blind consensus)**, anchored on privacy and on a total-cost argument that ignored power, upkeep and resale; **1 seat leaned "don't buy yet"**. Every seat was required to answer *"Which category of alternative path are we missing?"*. Missing categories named: **hybrid (local only for restricted recordings)**, **pay-per-use cloud GPU**, **negotiating an annual price cap with the vendor**, **reusing existing laptops**.
 
-## 3. Chair fact-check and claim ledger
+## 2b. Fact-Exchange & Fact-Consensus Gate (before any debate)
 
-The Chair fetched primary sources for every load-bearing claim. (Fictional sources.)
+The Chair stripped every verdict and argument from the five answers and kept only the Fact Sheets, merged into one anonymous table (Seat A–E). Positions stayed hidden. Result of the exchange:
+
+| Item | What the seats reported | Resolution (Chair, primary source) | Baseline status |
+|---|---|---|---|
+| SaaS price | Four seats: $600/year. One seat cited a cached page showing $540. | Current pricing page shows $600; the $540 page was a stale snapshot. Archive page shows $536 a year earlier. | Locked ($600, +12%; Vendor Claim, price only) |
+| Local vs. SaaS accuracy | One seat quoted "~4% error" from a vendor blog; another quoted 8% vs. 6% from a community test on noisy calls. | Different audio conditions, so the numbers are not comparable. The noisy-call test matches the team's audio; the vendor figure is clean-audio marketing. | Locked with caveat (8% vs. 6%, small 20-clip sample) |
+| DPA and data residency | Two seats found a vendor DPA; three did not find one. | Vendor security page confirms a DPA and EU residency on the team plan; no audit report is published. | Locked with caveat (vendor claim only) |
+| "Local inference is always faster" | One seat, no source. | No primary source found. | **Open / Unverified** (cannot be used as evidence) |
+| Team usage and contract tiers | User-supplied in the brief. | Taken from the user's own data. | Locked (user data) |
+
+All five seats accepted the baseline. Only then did the debate start. From this point the council argued about *what the facts mean* (is owning worth it? which recordings are truly restricted?), not about whose number was right.
+
+## 3. Claim ledger (locked Fact Baseline plus the Chair's audit additions)
+
+After the gate, the Chair's audit re-verified every load-bearing claim against primary sources and added the cost arithmetic. (Fictional sources.)
 
 | # | Claim | Source (fictional) | Date | Tier | Status |
 |---|---|---|---|---|---|
@@ -71,7 +85,7 @@ The Chair fetched primary sources for every load-bearing claim. (Fictional sourc
 
 Other audit steps: **Red team** (what if the SaaS vendor is acquired or shuts down? → keep an export routine); **Pre-mortem** ("12 months later, we regret it": the SaaS price doubled, or the Tier A pilot was too slow → both have reversible triggers below); **Coverage matrix** (hybrid, pay-per-use GPU, laptops, buying, status quo examined; refurbished workstation and an alternative SaaS were *not* deeply examined).
 
-## 5. Anonymous cross-examination and sycophancy log
+## 5. Anonymous cross-examination (Round 2, on the locked baseline) and sycophancy log
 
 | Seat | Before | After | Stated reason | New evidence? | Accepted |
 |---|---|---|---|---|---|
@@ -104,7 +118,7 @@ P3 **did not pass**, so the council makes no recommendation on how to handle Tie
 1. **Verdict and tally.** Do not buy the $3,500 workstation now (4/5). Keep the SaaS for most recordings, sign a DPA, negotiate a price cap (5/5). Local processing of restricted recordings: **not passed** (3/5).
 2. **Premises and bridge assumptions.** H1 falsified, H3 falsified, H2 and H5 shifted, H4 holds with risk (see section 4). The underlying needs were re-framed as two decoupled problems.
 3. **Disagreements and risks.** The vendor-lock-in concern (Seat 2) is retained as a risk; accuracy and delivery-time risk for the local pilot (Seats 3, 5).
-4. **Verification log.** Claims C1–C9 above; C9 rejected.
+4. **Fact Baseline and verification log.** Baseline locked at the fact gate with all five seats accepting (section 2b); claims C1–C9 above re-verified in the audit; C9 rejected.
 5. **Coverage boundaries and unverified items.** Not examined in depth: refurbished or used hardware, alternative SaaS vendors, other regions' data-residency rules. The cost model depends on stated power, upkeep-hour and resale assumptions; the usage data is one quarter long. The "lock-in value" claim is unverified.
 6. **Next steps (staged and reversible).** (a) Ask the vendor for the DPA and a 2-year price cap this month. (b) Re-open the decision if SaaS spend exceeds $1,400/year or usage grows more than 3×. (c) If a client requires local-only handling, run a time-boxed pilot on an existing laptop and measure edit time before spending anything.
 
@@ -112,6 +126,7 @@ P3 **did not pass**, so the council makes no recommendation on how to handle Tie
 
 - The **surface request** (buy a workstation) was never the real need.
 - **Bridge assumptions** made the hidden beliefs testable; two were falsified with arithmetic and user data, not opinion.
+- **Zero-prefeed discovery plus the fact gate** let the seats find the facts independently, exposed a stale price and a non-comparable accuracy figure, and locked one shared Fact Baseline before the debate, so the debate was about meaning, not numbers.
 - The **claim ledger** kept an unsourced "fact" (C9) out of the decision.
 - The **sycophancy log** accepted evidence-driven changes and rejected conformity.
 - A **proposition failed** (P3) and was reported as such; **dissent** was preserved verbatim.
