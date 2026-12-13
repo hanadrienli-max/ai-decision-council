@@ -24,7 +24,7 @@ Before convening the Council, run `grill-me` to align across five decision layer
 2. Internal logic of the current setup or status quo;
 3. Key numbers and cost/value structure;
 4. Hard constraints and non-negotiables;
-5. Timeline and exit conditions.
+5. Timeline and exit conditions, including **how the user could exit (resell, return, cancel, sublet, roll back) and what that exit would recover**.
 
 Ask plain-language scenario questions — **never ask the user to choose technical specs**; translate their lived needs into technical parameters yourself. Separate **immutable hard constraints ("gravity problems": physics, law, privacy red lines)** from **mutable surface preferences (means packaged as goals)**, and explicitly list every **bridge assumption (H1…Hn)** connecting the user's surface request to their underlying need. Restate the aligned baseline (`Underlying Needs + Hard Constraints + Mutable Surface Requests & Bridge Assumptions`) and get user confirmation before opening the session.
 
@@ -38,7 +38,7 @@ Ask plain-language scenario questions — **never ask the user to choose technic
 - **Zero-Prefeed Independent Fact Discovery (hard constraint):** the Chair must **not** put external, checkable base facts into the brief or the Round 1 prompt: no hardware specs or compatibility tables, no policy or regulation text, no current prices or price tables, no benchmark numbers, and no pre-built candidate shortlist with specs. Each seat must **search the web itself, independently**, and return its own **Fact Sheet**: every fact with a source link, a date and an evidence tier. A seat without web access must say so, and its external facts stay tagged `Unverified` unless another seat's primary source backs them.
 - **Break the frame first (by each seat):** each seat builds its own candidate pool, including mainstream options, cross-category alternatives, releases from the past 12 months, and explicit exclusion reasons. The Chair may only pass along options the user themself named, as bare names.
 - **Strict blindness:** Panelists cannot see each other's responses in Round 1.
-- Each panelist must lead with its verdict, followed by reasoning, key assumptions, alternatives, risks, uncertainties, its Fact Sheet, and a mandatory answer to: *"Which category of alternative path are we missing?"*
+- Each panelist must lead with its verdict, followed by reasoning, key assumptions, alternatives, risks, uncertainties, its Fact Sheet, and mandatory answers to: *"Which category of alternative path are we missing?"* and *"What does the exit look like, and could exiting recover more than the real cost?"*
 - **Five-tier evidence rubric (zero fabrication):** Every factual claim must carry a source link + date and be tagged as one of: `Independent Benchmark` / `Single Test` / `Vendor Claim` / `First-Principles Inference` / `Unverified`.
 - **Why zero-prefeed:** if the Chair does its own search and pastes the results into the brief, every seat inherits the Chair's single search path, its blind spots and its errors. That is **Chair anchoring bias**, and a blind round that starts from one shared, unchecked fact sheet is not independent. Independent discovery by several models turns every disagreement between Fact Sheets into a signal instead of hiding it.
 
@@ -62,7 +62,9 @@ No cross-examination or debate may start until every responding seat has accepte
 Before delivering any conclusion, complete a full audit:
 - **Claim Ledger:** Start from the locked Fact Baseline and re-verify every load-bearing claim against primary sources, together with anything added after the gate. **No unverified key claim may serve as decision evidence.**
 - **Bridge-Assumption Verification:** Test every H1…Hn bridge assumption and its boundary conditions. Anchor the final recommendation to the user's **underlying need** — if a bridge assumption fails or shifts, break out of the original surface framing and propose a superior path.
-- **Red-Team Falsification, Coverage Matrix, Pre-Mortem & Sensitivity Check.**
+- **Red-Team Falsification, Coverage Matrix, Pre-Mortem & Sensitivity Check.** The red team also asks: *"What if the supposed downside is actually an upside?"*
+- **Exit ledger check (clause 13):** the exit plan for each remaining option and, for a purchase, investment or contract, the formula ledger of real acquisition cost, exit recovery and net outcome of being wrong, as recomputed by the seats.
+- **Numeric and framing check:** every number and qualitative label is re-derived with a calculator, and no proposition presupposes an unverified conclusion.
 - Preserve minority dissent and attach a **Coverage Boundaries & Unverified Items** section. If the audit fails, do not deliver a verdict.
 
 ## 9. Proposition-by-Proposition Supermajority Vote
@@ -76,6 +78,7 @@ Before delivering any conclusion, complete a full audit:
 3. **Major disagreements, minority views & risks**
 4. **Fact Baseline and primary-source verification log**
 5. **Coverage boundaries & unverified items**
+6. **Exit plan & two-way economics** (exit trigger, path, recoverable and non-recoverable parts, worst and best outcome of being wrong, and the ledger result where applicable)
 
 Clearly separate **Panelist Opinions**, **Chair-Verified Facts**, and **Unverified Claims**, and close with concrete, staged next steps.
 
@@ -84,8 +87,40 @@ Clearly separate **Panelist Opinions**, **Chair-Verified Facts**, and **Unverifi
 - Verify the real baseline before modeling.
 - Local pricing and policy are discovered independently by the seats (clause 5) and arbitrated by the Chair from primary sources only when seats disagree (clause 6).
 - In "build vs. buy / replace" debates, test data access and APIs first — bottlenecks are rarely raw compute.
-- Prefer reversible, staged rollouts (shadow runs, A/B tests) over all-in bets.
+- Prefer reversible, staged rollouts (shadow runs, A/B tests) over all-in bets, and remember that reversibility can come from resale or cancellation, not only from cheaper trials.
 - Save briefs, links, and verdicts; only alert the user later if a tracked trigger condition fires.
 
 ## 12. Topic Independence
 Treat every new decision topic as a fresh, independent investigation. Never import old votes, prior stances, or past conclusions as default premises. If citing a fact from a past session, re-verify its current validity and date it.
+
+## 13. Exit Plan & Two-Way Economics Ledger
+Every decision, not only purchases, must have an **exit plan designed in advance**, stated for each option still on the table:
+- **Exit trigger:** the condition under which the decision is judged to have failed;
+- **Exit path:** how to get out (resell, return, cancel, sublet, unwind, roll back);
+- **Recoverable value:** what exiting gives back;
+- **Non-recoverable remainder:** what exiting cannot give back (sunk money, time, relationships, contractual lock-in);
+- **Being wrong:** the worst outcome and the best outcome if the judgement turns out to be wrong.
+
+**Reversibility, ease of exit and exit cost are compared and voted on as a separate proposition** (clause 9), never folded silently into the main recommendation.
+
+### For any purchase, investment or contract
+Before the vote, the Chair lays out a ledger **with formulas, not only results**:
+- **Real acquisition cost** = price paid − the value of every voucher, discount, subsidy or benefit applied + the cost of obtaining those benefits + mandatory add-ons.
+- **Exit recovery** = realistic resale or refund value based on **actual completed (sold) prices**, not asking or listing prices − fees − haggling margin.
+- **Net outcome of being wrong** = exit recovery − real acquisition cost. State explicitly whether this net outcome can be **positive**, **roughly break-even** or a **loss**, and under which conditions.
+
+If the exit can be break-even or profitable, compare two approaches explicitly: **"buy the real thing, use it as the trial, and resell it if it disappoints"** versus **"a lower-cost proxy trial"**.
+
+Every seat must **recompute the ledger itself** instead of accepting the Chair's figures.
+
+### Numbers and framing
+- Every number and every qualitative label in a brief or a proposition (for example "break-even" or "a loss of X%") is re-derived by the Chair with a calculator, and the label must match the arithmetic. A brief drafted by a helper is **not sent until the Chair has checked it**.
+- A proposition must not presuppose a conclusion that has not been verified (for example, assuming a loss in its wording).
+
+## 14. Post-Delivery Correction
+If an error is found after a verdict has been delivered (by the user, a seat or the Chair):
+1. **Acknowledge it plainly** to the user, and name the propositions it affects.
+2. **Suspend the affected conclusions:** mark them as suspended; do not replace them silently.
+3. **Re-vote only what is affected:** send the corrected material to the **original seats**, which re-vote **only the affected propositions**, with a **sycophancy check** on the re-vote (a changed vote needs a stated reason and new evidence).
+4. **Notify everyone who received the original conclusion** once the corrected conclusion is delivered.
+5. **Write the error type back into the mechanism** (this protocol, the prompts or the templates) so the same failure is caught next time.

@@ -35,6 +35,7 @@ Focus on the dimensions that would change the route:
 2. **Red lines vs swappable preferences**: which reasons are non-negotiable (privacy, law, physics, a minimum experience) and which would you drop if another route were cheaper or easier?
 3. **Tolerance for tinkering, waiting and failure**: "click and it works" vs willingness to maintain; what does an outage cost you?
 4. **Time flexibility**: do you need it soon, or can you stage it, trial it, or wait for a better price window?
+   - *If relevant:* if it turns out to be wrong, how would you get out of it, and what do you think you would get back?
 5. **Existing assets**: can what you already own cover part of the need, or is there a hard gap?
 
 Drop any question whose answer cannot change the route. If an answer reveals a new hidden logic (for example two bundled needs), add one short follow-up round until no assumption is still disguised as a constraint.
@@ -44,6 +45,7 @@ Restate clearly, then ask the user to confirm:
 1. **Underlying need(s)**: the goal with the means stripped away. Split into ①, ②… if there are several.
 2. **Immutable hard constraints**: only what survived the filter (physics, geography, law, privacy, and user-declared experience or availability floors).
 3. **Changeable surface requests and bridge assumptions (H1…Hn)**: for each assumption, state the condition under which it holds and the boundary at which it should be replaced; plus how existing assets must be reused.
+4. **Exit sketch (if relevant)**: in plain words, the user's own view of how they could exit a wrong choice and what they expect to recover. This is the starting point for the exit plan and two-way economics ledger in the protocol (clause 13); it is the user's expectation, not a verified figure.
 
 ### Step 4. Feed the assumptions into verification and debate
 The confirmed baseline (underlying need + hard constraints + H1…Hn) becomes the only yardstick of the Unified Brief. During debate, fact-check and audit, **every H must be tested** for whether it holds and under which boundary conditions, with real prices, total-cost arithmetic, measurements and dated sources.

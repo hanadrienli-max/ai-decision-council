@@ -24,6 +24,7 @@ Do the following:
 2. List unsupported or mis-tiered claims (e.g. a vendor claim presented as an independent benchmark).
 3. Name hidden assumptions and blind spots, including any bridge assumption H1..Hn that nobody tested properly.
 4. Give the best counter-thesis to the leading view.
+   Also challenge each option's exit plan: is the trigger realistic, is the exit path actually available, and are the recoverable and non-recoverable parts plausible?
 5. Now state your REVISED position. If you changed your mind, say exactly what NEW EVIDENCE or argument caused it. If you did not change it, say why. "Others disagreed" is not a reason.
 ```
 

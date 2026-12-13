@@ -23,6 +23,7 @@ Instructions:
    [Independent Benchmark] / [Single Test] / [Vendor Claim] / [First-Principles Inference] / [Unverified]
    If you cannot cite a source, tag it [Unverified]. Never invent sources, numbers or version names.
 5. Mandatory question: "Which CATEGORY of alternative path are we missing?"
+   Also mandatory: "What does the EXIT look like, and could exiting recover more than the real cost?" For each option you recommend or keep open, give: the exit trigger (when it counts as failed), the exit path, what is recoverable, what is not (sunk money, time, relationships, contractual lock-in), and the worst and best outcome if the judgement is wrong.
 6. End with a FACT SHEET: a table of every external fact you relied on: | fact | value | source URL | source date | evidence tag |. Include facts that weaken your own verdict.
 7. State your model name and version at the top of your reply, and whether web search was on.
 ```

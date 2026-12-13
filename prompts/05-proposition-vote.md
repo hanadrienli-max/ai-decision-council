@@ -14,8 +14,13 @@ AUDITED CLAIM LEDGER AND BRIDGE-ASSUMPTION RESULTS:
 PROPOSITIONS:
 <<< PASTE P1..Pn >>>
 
+EXIT PLAN AND TWO-WAY ECONOMICS (exit trigger, path, recoverable and non-recoverable parts, worst and best outcome if wrong; for a purchase, investment or contract, the Chair's ledger with formulas):
+<<< PASTE templates/exit-plan-ledger.md, or write "not applicable" >>>
+
 For each proposition reply in this exact format:
 - Pn: [Approve | Approve with Reservations | Reject] | confidence 0-100 | the single key assumption your vote depends on | reservation or reason for dissent (one or two sentences)
+
+If a ledger is attached, RECOMPUTE it yourself from its inputs and formulas before voting; say if your result differs from the Chair's. One proposition must cover reversibility, ease of exit and exit cost on its own.
 
 Rules: vote on the audited facts, not on who said what. Do not change a vote without citing the specific evidence that moved you. A "Reject" will be preserved verbatim in the final report.
 ```

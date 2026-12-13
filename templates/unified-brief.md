@@ -32,6 +32,7 @@ Each seat builds its own candidate pool: mainstream options · cross-category al
 
 ## 8. Success criteria and exit conditions
 - How will we know in 3 / 12 months that this was the right call? What would make us reverse?
+- Exit sketch, in the user's own words: how could we get out if the choice is wrong, and what would we expect to get back? (The exit plan itself is built during the council; see [exit-plan-ledger](exit-plan-ledger.md).)
 
 ## 9. Questions to every seat
 1. Verdict first, then reasoning, assumptions, alternatives, risks, uncertainties.

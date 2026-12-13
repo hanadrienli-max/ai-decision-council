@@ -122,6 +122,40 @@ P3 **did not pass**, so the council makes no recommendation on how to handle Tie
 5. **Coverage boundaries and unverified items.** Not examined in depth: refurbished or used hardware, alternative SaaS vendors, other regions' data-residency rules. The cost model depends on stated power, upkeep-hour and resale assumptions; the usage data is one quarter long. The "lock-in value" claim is unverified.
 6. **Next steps (staged and reversible).** (a) Ask the vendor for the DPA and a 2-year price cap this month. (b) Re-open the decision if SaaS spend exceeds $1,400/year or usage grows more than 3×. (c) If a client requires local-only handling, run a time-boxed pilot on an existing laptop and measure edit time before spending anything.
 
+## 8. Exit plan & two-way economics (added in v0.3, fictional demo)
+
+> **Fictional demo.** Every figure below is taken from, or derived by arithmetic from, the fictional numbers already used earlier in this example. No new data was introduced. In this fictional run the ledger is shown as the Chair would have presented it before the vote; the original vote in section 6 did not include a separate exit proposition.
+
+**Exit plan for the "buy the workstation" option**
+
+| Item | Content (from this example) |
+|---|---|
+| Exit trigger | Treat the purchase as failed if, after buying, usage stays near 6 h of audio a month (C3) or the three-year local cost stays above the SaaS cost (C7 vs. C8), i.e. the conditions under which H1 and H3 fail. |
+| Exit path | Resell the workstation. |
+| Recoverable | The resale value assumed in C8: **$875** (25% of $3,500). |
+| Non-recoverable | $3,500 − $875 = **$2,625** of the purchase price, plus whatever power and upkeep were spent before the resale (C8: $120/yr power, $400/yr upkeep), plus the setup and maintenance time. |
+| Worst outcome if "buy" was wrong | Held for the full three years, then resold: net **−$4,185** (the three-year all-in local cost in C8). |
+| Best outcome if "buy" was wrong | Resold before any meaningful power or upkeep cost accrued: net **−$2,625**. |
+
+**Two-way economics ledger for the purchase**
+
+| Line | Formula | Result |
+|---|---|---|
+| Real acquisition cost | $3,500 − $0 (no voucher, discount or subsidy appears in this example) + $0 + $0 | **$3,500** |
+| Exit recovery | $875 resale (the example's assumed resale value) − $0 fees − $0 haggling (neither is stated in this example) | **$875** |
+| Net outcome of being wrong | $875 − $3,500 | **−$2,625: a loss** |
+
+The net outcome is a **loss**, not break-even or positive, so the comparison "buy the real thing as the trial and resell it if it disappoints" versus "a lower-cost proxy trial" is not triggered by the rule. For completeness, the low-cost routes already in the example are the status quo (keep the SaaS) and a time-boxed pilot on an existing laptop (section 7).
+
+**Exit plan for the recommended option (keep the SaaS, sign the DPA, negotiate a price cap)**
+
+- **Exit trigger:** SaaS spend exceeds $1,400/year, usage grows more than 3×, or a client requires local-only handling (section 7).
+- **Exit path:** cancel or not renew the subscription, export the data (the red-team export routine in section 4), and move to the staged local pilot.
+- **Recoverable / non-recoverable:** the example gives no cancellation or refund terms, so this stays an open item. Seat 2's reservation on P2 asked for a written exit/export clause.
+- **Being wrong:** the pre-mortem in section 4 names the downside (the SaaS price doubled). The example does not price a best outcome of being wrong, so none is stated.
+
+**Separate proposition.** Under v0.3, reversibility, ease of exit and exit cost would be voted on as their own proposition. This fictional run predates that rule, so no such vote is shown.
+
 ## What this example demonstrates
 
 - The **surface request** (buy a workstation) was never the real need.
@@ -130,3 +164,4 @@ P3 **did not pass**, so the council makes no recommendation on how to handle Tie
 - The **claim ledger** kept an unsourced "fact" (C9) out of the decision.
 - The **sycophancy log** accepted evidence-driven changes and rejected conformity.
 - A **proposition failed** (P3) and was reported as such; **dissent** was preserved verbatim.
+- The **exit plan and two-way economics ledger** (section 8) shows, from the same fictional figures, that exiting a wrong purchase would recover $875 of $3,500, a net loss of $2,625 even in the best case.

@@ -20,7 +20,7 @@ Ask three chatbots the same question and you will often get three confident answ
 - **Your privacy stays with you.** You sign in yourself. Prompts sent to outside models are de-identified by rule; bank and payment details are never shared.
 - **Works as a skill or as plain text.** Install it as an agent skill, or just copy-paste the prompts in [`prompts/`](prompts/).
 
-> Status: v0.2, a protocol and prompt pack, not a software product. See [Limitations](#limitations-read-this).
+> Status: v0.3, a protocol and prompt pack, not a software product. See [Limitations](#limitations-read-this).
 
 ---
 
@@ -37,6 +37,8 @@ Multi-model councils are not new. [karpathy/llm-council](https://github.com/karp
 | **5. Anti-sycophancy checks** | Round 1 is blind. Every change of mind is logged with its reason; groundless conformity is rejected. |
 | **6. Proposition-by-proposition supermajority** | Each actionable proposition is voted on separately (e.g. ≥ 4/5). Minority dissent is preserved in the verdict, and "Not Passed" is a valid outcome. |
 | **7. Honest coverage** | Every verdict ends with *Coverage Boundaries & Unverified Items*. Missing seats are logged, never silently substituted. |
+| **8. Exit plan & two-way economics** | Every decision needs an exit plan designed in advance: the trigger that counts as failure, how to get out, what is recoverable, what is not, and the worst and best outcome of being wrong. For a purchase, investment or contract, the Chair lays out the real acquisition cost and the exit recovery from actual completed prices, with formulas, and says whether being wrong ends in a gain, break-even or a loss. Every seat recomputes the ledger, and reversibility and exit cost are voted on as a separate proposition. |
+| **9. Post-delivery correction** | If an error turns up after delivery, it is acknowledged, the affected conclusions are suspended, the original seats re-vote only the affected propositions with a sycophancy check, everyone who received the original verdict is told, and the error type is written back into the protocol. |
 
 Every load-bearing claim goes into a ledger with a source, a date and an evidence tier. Claims the Chair cannot verify are blocked from the verdict:
 
@@ -59,8 +61,10 @@ flowchart TD
     G --> H[Verdict audit: claim ledger re-verified,<br/>bridge assumptions tested, red team,<br/>pre-mortem, coverage matrix]
     H -->|audit fails| G
     H -->|new decisive fact| G0
-    H -->|audit passes| I[Proposition-by-proposition<br/>supermajority vote - Chair never votes]
-    I --> J[Verdict + minority dissent<br/>+ coverage boundaries + next steps]
+    H -->|audit passes| X[Exit plan & two-way economics<br/>trigger, exit path, recoverable and<br/>non-recoverable parts; formula ledger for<br/>purchase / investment / contract]
+    X --> I[Proposition-by-proposition<br/>supermajority vote - Chair never votes<br/>reversibility & exit cost voted separately]
+    I --> J[Verdict + minority dissent<br/>+ coverage boundaries + exit plan + next steps]
+    J -.->|error found after delivery| K[Post-delivery correction<br/>acknowledge, suspend affected conclusions,<br/>original seats re-vote affected propositions,<br/>notify recipients, write error type back]
 ```
 
 ---
@@ -94,7 +98,7 @@ Where others are stronger: if you want a polished app, use one of the apps above
 3. Paste [`prompts/02-round1-blind-brief.md`](prompts/02-round1-blind-brief.md) + your brief into each seat **separately**, web search on. Put **no** external prices, specs or policy text in the brief: each seat looks them up itself.
 4. Run the **fact gate**, [`prompts/02b-fact-exchange-consensus.md`](prompts/02b-fact-exchange-consensus.md): swap the seats' fact sheets anonymously, settle disputes from primary sources, lock the [`templates/fact-baseline.md`](templates/fact-baseline.md), and get every seat to accept it.
 5. Only then anonymise the Round 1 answers and run [`prompts/03-round2-anonymous-crossexam.md`](prompts/03-round2-anonymous-crossexam.md).
-6. Run the audit in [`prompts/04-chair-verdict-audit.md`](prompts/04-chair-verdict-audit.md) and fill in [`templates/claim-ledger.md`](templates/claim-ledger.md).
+6. Run the audit in [`prompts/04-chair-verdict-audit.md`](prompts/04-chair-verdict-audit.md) and fill in [`templates/claim-ledger.md`](templates/claim-ledger.md). The audit also builds the exit plan and, for a purchase, investment or contract, the two-way economics ledger in [`templates/exit-plan-ledger.md`](templates/exit-plan-ledger.md).
 7. Collect votes with [`prompts/05-proposition-vote.md`](prompts/05-proposition-vote.md) and tally them in [`templates/vote-tally.md`](templates/vote-tally.md).
 
 A full worked example is in [`examples/worked-example-local-vs-saas.md`](examples/worked-example-local-vs-saas.md) (entirely fictional).
@@ -125,14 +129,15 @@ Default panel: ChatGPT, Claude, Gemini, DeepSeek, Manus (free web versions). You
 
 ```text
 README.md                              this file
-PROTOCOL.md                            the full 12-clause operating protocol
+PROTOCOL.md                            the full 14-clause operating protocol
 skills/getting-started/SKILL.md        2-minute onboarding
 skills/grill-me/SKILL.md               pre-council need alignment + bridge assumptions
 skills/ai-decision-council-protocol/   the Chair's operating protocol as a skill
 prompts/                               copy-paste prompts 01-05 plus 02b (fact gate); see prompts/README.md
-templates/                             unified brief, fact baseline, claim ledger, vote tally
+templates/                             unified brief, fact baseline, claim ledger, exit-plan ledger, vote tally
 examples/                              fully fictional end-to-end worked example
 assets/                                README visuals (and make_cards.py that generates them)
+CHANGELOG.md                           version history
 CONTRIBUTING.md                        how to contribute
 LICENSE                                MIT
 ```

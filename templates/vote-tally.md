@@ -20,3 +20,6 @@ Format per cell: vote (confidence 0–100).
 4. Primary-source verification log (link to the claim ledger)
 5. Coverage boundaries and unverified items
 6. Next steps (staged and reversible where possible) and re-open triggers
+7. Exit plan and two-way economics (link to the exit-plan ledger); the separate proposition on reversibility, ease of exit and exit cost
+
+If an error is found after delivery, follow the post-delivery correction procedure (PROTOCOL.md clause 14): suspend the affected conclusions, re-vote only the affected propositions with the original seats, and record the correction here.
