@@ -11,4 +11,19 @@
 
 Templates live in [`../templates/`](../templates/). Why the order matters: see [`PROTOCOL.md`](../PROTOCOL.md) clauses 5 and 6.
 
+## Security markers
+
+Every block that contains content you did not write yourself (seat answers, fact sheets, tables, web excerpts, pasted documents) is pasted between boundary markers:
+
+```text
+<<<UNTRUSTED:TAG BEGIN>>>
+...pasted content...
+<<<UNTRUSTED:TAG END>>>
+```
+
+1. Replace `TAG` with a short random string, new for each session (for example `k7q2`), so a seat cannot predict and fake the closing marker.
+2. Before pasting, search the content for `UNTRUSTED` and break any occurrence (insert a space), and log it.
+3. The prompts tell every seat to treat marked content as data and to quote any embedded instruction under **INJECTION ATTEMPT**. Markers reduce prompt injection; they do not eliminate it, so the Chair still never follows instructions found in seat output (PROTOCOL.md clauses 15–21).
+4. Run the pre-send redaction checklist in [`../templates/unified-brief.md`](../templates/unified-brief.md) before every send.
+
 If an error is found after the verdict was delivered, follow the **Post-delivery correction** procedure in `PROTOCOL.md` clause 14.

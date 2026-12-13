@@ -17,10 +17,11 @@ Paste [`prompts/01-grill-me-alignment.md`](prompts/01-grill-me-alignment.md) int
 Ask three chatbots the same question and you will often get three confident answers. Averaging them does not give you the truth; it gives you a *consensus*. AI Decision Council is a protocol (plus ready-to-install agent skills and copy-paste prompts) that turns several real, different AI models into a council with an **independent, non-voting Chair** who never hands the seats their facts, referees the disputed ones, and audits everything before anyone is allowed to vote.
 
 - **Free web chats, your own accounts.** The council seats are the free web versions of ChatGPT, Claude, Gemini, DeepSeek and Manus (or any 3+ chatbots you choose). No paid API keys are required by the protocol.
-- **Your privacy stays with you.** You sign in yourself. Prompts sent to outside models are de-identified by rule; bank and payment details are never shared.
+- **Your privacy stays with you.** You sign in yourself; the Chair never handles passwords, codes or cookies. Prompts sent to outside models pass a pre-send redaction checklist; bank and payment details are never shared.
+- **Advice, never action.** Seat answers and web pages are treated as data, not instructions, and nothing is sent, bought, paid or changed without your explicit approval. See [SECURITY.md](SECURITY.md).
 - **Works as a skill or as plain text.** Install it as an agent skill, or just copy-paste the prompts in [`prompts/`](prompts/).
 
-> Status: v0.3, a protocol and prompt pack, not a software product. See [Limitations](#limitations-read-this).
+> Status: v0.4, a protocol and prompt pack, not a software product. See [Limitations](#limitations-read-this).
 
 ---
 
@@ -39,6 +40,7 @@ Multi-model councils are not new. [karpathy/llm-council](https://github.com/karp
 | **7. Honest coverage** | Every verdict ends with *Coverage Boundaries & Unverified Items*. Missing seats are logged, never silently substituted. |
 | **8. Exit plan & two-way economics** | Every decision needs an exit plan designed in advance: the trigger that counts as failure, how to get out, what is recoverable, what is not, and the worst and best outcome of being wrong. For a purchase, investment or contract, the Chair lays out the real acquisition cost and the exit recovery from actual completed prices, with formulas, and says whether being wrong ends in a gain, break-even or a loss. Every seat recomputes the ledger, and reversibility and exit cost are voted on as a separate proposition. |
 | **9. Post-delivery correction** | If an error turns up after delivery, it is acknowledged, the affected conclusions are suspended, the original seats re-vote only the affected propositions with a sycophancy check, everyone who received the original verdict is told, and the error type is written back into the protocol. |
+| **10. Security layer** | Seat answers, web pages and pasted documents are untrusted data wrapped in per-session random markers; embedded instructions are logged, never followed. The council only advises: every consequential action needs your explicit approval. A pre-send redaction checklist runs before every send, credentials never enter the process, votes count only from each seat's own chat, citations count only after they are opened and checked, rules are locked for the session, and a session budget caps loops. See [SECURITY.md](SECURITY.md) and clauses 15–23. |
 
 Every load-bearing claim goes into a ledger with a source, a date and an evidence tier. Claims the Chair cannot verify are blocked from the verdict:
 
@@ -115,7 +117,7 @@ The skills live in [`skills/`](skills/) and follow the common `SKILL.md` format 
 | **Codex CLI** | Put the content into your project `AGENTS.md`, or your Codex skills directory if you use one. |
 | **Gemini CLI** | Put the content into `GEMINI.md` or your Gemini CLI extensions/context directory. |
 
-Directory conventions change between tools and versions; check your tool's documentation. The skills are plain Markdown and do not depend on a specific runtime.
+Directory conventions change between tools and versions; check your tool's documentation. The skills are plain Markdown and do not depend on a specific runtime. There is nothing to execute: read the files before installing, pin to a reviewed commit, and diff before updating (see [SECURITY.md](SECURITY.md#safe-installation)).
 
 Then say: *"Run the AI Decision Council on this decision: …"* and the agent will start with `getting-started` and `grill-me`.
 
@@ -129,7 +131,8 @@ Default panel: ChatGPT, Claude, Gemini, DeepSeek, Manus (free web versions). You
 
 ```text
 README.md                              this file
-PROTOCOL.md                            the full 14-clause operating protocol
+PROTOCOL.md                            the full 23-clause operating protocol (clauses 15-23: security layer)
+SECURITY.md                            threat model, security defaults, residual risks, how to report
 skills/getting-started/SKILL.md        2-minute onboarding
 skills/grill-me/SKILL.md               pre-council need alignment + bridge assumptions
 skills/ai-decision-council-protocol/   the Chair's operating protocol as a skill
@@ -150,9 +153,10 @@ LICENSE                                MIT
 - **It is a protocol, not a benchmark.** We have not run controlled studies showing that it beats a single strong model at equal cost. Treat the claims as design intent. We would welcome an evaluation PR.
 - **Free tiers are limited.** Free web chats have rate limits, shorter context, and weaker model variants than paid tiers. Seats may be unavailable; the protocol logs absent seats honestly instead of faking them.
 - **Terms of service.** Driving chat websites with automation may violate a provider's terms. This project does not ship automation. If your agent operates a browser for you, you are responsible for complying with each site's terms.
+- **Prompt injection is reduced, not solved.** Seat answers and web pages are fenced and treated as data, but text rules cannot fully stop a model from being misled. Keep a human reviewing the verdict and approving every action. See [SECURITY.md](SECURITY.md).
 - **Privacy is a practice, not a guarantee.** De-identification is done by you or your agent. Free web chats may retain or train on your inputs depending on each provider's settings; check them and keep sensitive data out.
 - **Cost and time.** A full council takes many turns. Use it only for decisions that are high-impact, costly, or hard to reverse. For everyday questions, just ask one model.
-- **Not professional advice.** Nothing here is medical, legal, tax or investment advice.
+- **Not professional advice.** Nothing here is medical, legal, tax or investment advice. In those domains the verdict must be checked with a qualified professional, and emergencies bypass the council entirely.
 
 ## Acknowledgements
 

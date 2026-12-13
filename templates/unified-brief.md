@@ -1,6 +1,17 @@
 # Unified Brief
 
-> Send this **identical** brief to every seat. De-identify first: no real names, account numbers, payment details, addresses or employer names. Use ratios, ranges or placeholders for sensitive numbers.
+> Send this **identical** brief to every seat, between `UNTRUSTED` markers (see [prompts/README](../prompts/README.md#security-markers)). De-identify first: no real names, account numbers, payment details, addresses or employer names. Use ratios, ranges or placeholders for sensitive numbers.
+
+**Pre-send redaction checklist (PROTOCOL.md clause 17), tick before every send:**
+- [ ] No direct identifiers (names, addresses, phone numbers, emails, usernames, ID/tax numbers, plates, birth dates)
+- [ ] No bank, card, IBAN, brokerage or payment-account data, balances or statements
+- [ ] No passwords, codes, API keys, tokens, cookies or other secrets
+- [ ] No health, legal-case or other special-category details beyond what the decision needs, and generalised
+- [ ] No personal data about third parties (use roles and placeholders)
+- [ ] Sensitive amounts as ranges or ratios; exact locations as a region; re-identifying combinations coarsened
+- [ ] Documents and screenshots summarised, not pasted; file names and metadata removed
+- [ ] User has checked each seat's data-retention / training settings and confirmed this redacted brief
+- [ ] High-risk domain? (medical, legal, tax, investment, safety-critical): professional-advice notice added (clause 23)
 
 **Date of brief:** YYYY-MM-DD  **Language of verdict:** …  **Region / currency (for local prices, taxes, rules):** …
 

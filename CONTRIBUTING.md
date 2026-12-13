@@ -18,6 +18,7 @@ Thanks for helping improve AI Decision Council. This repository is a protocol, a
 3. **Keep the Chair non-voting** and keep the evidence tiers intact. Changes to a numbered protocol clause need a short rationale and an update to `PROTOCOL.md` and the matching skill.
 4. **Be honest about limits.** Do not add performance claims without evidence.
 5. **No automation that violates a provider's terms of service.**
+6. **Do not weaken the security layer** (PROTOCOL.md clauses 15–23) and do not add install scripts or remote downloads. Report vulnerabilities as described in [SECURITY.md](SECURITY.md), not in a public pull request.
 
 ## How to submit
 
