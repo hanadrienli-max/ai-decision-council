@@ -37,7 +37,7 @@ The user confirmed this baseline before any model was consulted.
 
 ## 2. Round 1: independent blind review (summary)
 
-All five seats received the identical brief. Outcome: **3 seats leaned "buy"** (anchored on privacy and on a total-cost argument that ignored power, upkeep and resale); **2 seats leaned "don't buy yet"**. Every seat was required to answer *"Which category of alternative path are we missing?"*. Missing categories named: **hybrid (local only for restricted recordings)**, **pay-per-use cloud GPU**, **negotiating an annual price cap with the vendor**, **reusing existing laptops**.
+All five seats received the identical brief. Outcome: **4 of 5 seats leaned "buy" (a 4–1 blind consensus)**, anchored on privacy and on a total-cost argument that ignored power, upkeep and resale; **1 seat leaned "don't buy yet"**. Every seat was required to answer *"Which category of alternative path are we missing?"*. Missing categories named: **hybrid (local only for restricted recordings)**, **pay-per-use cloud GPU**, **negotiating an annual price cap with the vendor**, **reusing existing laptops**.
 
 ## 3. Chair fact-check and claim ledger
 
@@ -54,6 +54,8 @@ The Chair fetched primary sources for every load-bearing claim. (Fictional sourc
 | C7 | Three-year all-in cost, SaaS (+12%/yr): $600 + $672 + $753 = **$2,025** | arithmetic from C1, C2 | n/a | First-Principles Inference | Inputs listed |
 | C8 | Three-year all-in cost, local: $3,500 hardware + $360 power ($120/yr) + $1,200 upkeep (10 h/yr × $40 × 3) − $875 resale (25%) = **$4,185** | assumptions in this row | n/a | First-Principles Inference | Inputs listed |
 | C9 | "Local inference is always faster than cloud" (raised by Seat 2) | none cited | n/a | Unverified | **Rejected as evidence** |
+
+> **The reversal in one line:** the blind Round 1 consensus was **4–1 BUY**. After the Chair's audit falsified H1 and H3, the council's vote on "do not buy now" passed **4–1** (see section 6).
 
 ## 4. Bridge-assumption audit: the frame breaks
 
@@ -76,7 +78,7 @@ Other audit steps: **Red team** (what if the SaaS vendor is acquired or shuts do
 | Seat 1 | Buy | Don't buy | "C3 and C7/C8 invalidate my TCO; I had ignored resale and upkeep." | Yes (C3, C8) | Yes |
 | Seat 2 | Buy | Buy (unchanged) | "Local control is strategically valuable." | No | Position kept; recorded as dissent |
 | Seat 3 | Buy | Don't buy | "C4 shows privacy concerns cover ~15% only." | Yes (C4) | Yes |
-| Seat 4 | Don't buy | Don't buy | n/a | n/a | n/a |
+| Seat 4 | Buy | Don't buy | "C8 and C5 show the privacy need is covered by a DPA for most recordings, at lower cost." | Yes (C5, C8) | Yes |
 | Seat 5 | Don't buy | Don't buy | n/a | n/a | n/a |
 
 One further seat tried to change its stance after reading "most others disagree" with no new evidence; the Chair **rejected** this as conformity and asked it to restate its original view.

@@ -1,5 +1,17 @@
 # AI Decision Council
 
+> **Five AIs leaned 4–1 toward buying a $3,500 local workstation. The Chair audited two hidden assumptions—both failed—and the council reversed itself. This protocol exists for that moment.**
+>
+> *This is a decision-reversal demo distilled from the fully fictional [worked example](examples/worked-example-local-vs-saas.md). All numbers and sources in it are invented to show how the protocol works, not real-world data.*
+
+![AI Decision Council Verdict Audit Card](assets/verdict-card.png)
+
+## Try It in 60 Seconds
+
+Paste [`prompts/01-grill-me-alignment.md`](prompts/01-grill-me-alignment.md) into any chatbot and answer 3–5 plain-language questions. Before you ask a single AI for advice, you'll see the hidden assumptions driving your decision.
+
+---
+
 **An audit-grade protocol for high-stakes decisions: stop trusting one AI, and stop trusting a vote that nobody checked.**
 
 Ask three chatbots the same question and you will often get three confident answers. Averaging them does not give you the truth; it gives you a *consensus*. AI Decision Council is a protocol (plus ready-to-install agent skills and copy-paste prompts) that turns several real, different AI models into a council with an **independent, non-voting Chair** who audits the facts before anyone is allowed to vote.
@@ -24,6 +36,10 @@ Multi-model councils are not new. [karpathy/llm-council](https://github.com/karp
 | **4. Anti-sycophancy checks** | Round 1 is blind. Every change of mind is logged with its reason; groundless conformity is rejected. |
 | **5. Proposition-by-proposition supermajority** | Each actionable proposition is voted on separately (e.g. ≥ 4/5). Minority dissent is preserved in the verdict, and "Not Passed" is a valid outcome. |
 | **6. Honest coverage** | Every verdict ends with *Coverage Boundaries & Unverified Items*. Missing seats are logged, never silently substituted. |
+
+Every load-bearing claim goes into a ledger with a source, a date and an evidence tier. Claims the Chair cannot verify are blocked from the verdict:
+
+![Claim Ledger card: five example claims with evidence tiers, source checks and their impact on the verdict](assets/claim-ledger-card.png)
 
 ### The flow
 
@@ -114,6 +130,7 @@ skills/ai-decision-council-protocol/   the Chair's operating protocol as a skill
 prompts/                               five copy-paste prompts for manual use
 templates/                             unified brief, claim ledger, vote tally
 examples/                              fully fictional end-to-end worked example
+assets/                                README visuals (and make_cards.py that generates them)
 CONTRIBUTING.md                        how to contribute
 LICENSE                                MIT
 ```
