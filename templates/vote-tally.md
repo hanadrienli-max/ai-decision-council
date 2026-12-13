@@ -1,0 +1,22 @@
+# Vote Tally
+
+**Seats that actually responded:** N of 5 (list absent seats: …)  **Threshold:** 5 seats → ≥ 4/5 · 4 → ≥ 3/4 · 3 → 3/3 · fewer than 3 → no formal verdict
+**The Chair does not vote.** "Approve" and "Approve with Reservations" count toward the threshold.
+
+| Proposition | Seat 1 | Seat 2 | Seat 3 | Seat 4 | Seat 5 | Tally | Result |
+|---|---|---|---|---|---|---|---|
+| P1: … | Approve (80) | Approve w/ Res. (65) | Reject (70) | | | 3/5 | Not Passed |
+
+Format per cell: vote (confidence 0–100).
+
+## Key assumption per vote
+| Proposition | Seat | Key assumption | Reservation / dissent text (verbatim) |
+|---|---|---|---|
+
+## Final delivery checklist
+1. One-line verdict + vote tally
+2. Key premises and verified bridge assumptions
+3. Major disagreements, minority views and risks (verbatim dissent)
+4. Primary-source verification log (link to the claim ledger)
+5. Coverage boundaries and unverified items
+6. Next steps (staged and reversible where possible) and re-open triggers

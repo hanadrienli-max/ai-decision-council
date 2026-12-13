@@ -1,0 +1,139 @@
+# AI Decision Council
+
+**An audit-grade protocol for high-stakes decisions: stop trusting one AI, and stop trusting a vote that nobody checked.**
+
+Ask three chatbots the same question and you will often get three confident answers. Averaging them does not give you the truth; it gives you a *consensus*. AI Decision Council is a protocol (plus ready-to-install agent skills and copy-paste prompts) that turns several real, different AI models into a council with an **independent, non-voting Chair** who audits the facts before anyone is allowed to vote.
+
+- **Free web chats, your own accounts.** The council seats are the free web versions of ChatGPT, Claude, Gemini, DeepSeek and Manus (or any 3+ chatbots you choose). No paid API keys are required by the protocol.
+- **Your privacy stays with you.** You sign in yourself. Prompts sent to outside models are de-identified by rule; bank and payment details are never shared.
+- **Works as a skill or as plain text.** Install it as an agent skill, or just copy-paste the prompts in [`prompts/`](prompts/).
+
+> Status: v0.1, a protocol and prompt pack, not a software product. See [Limitations](#limitations-read-this).
+
+---
+
+## Why another council?
+
+Multi-model councils are not new. [karpathy/llm-council](https://github.com/karpathy/llm-council) popularised the pattern (independent answers → anonymous peer ranking → chairman synthesis), and many good projects followed. Most of them optimise *answer quality for a question*. This project optimises *defensibility of a decision*:
+
+| Layer | What it adds |
+|---|---|
+| **1. Need alignment first** | Before any model is consulted, `grill-me` separates the user's *underlying need* from the *surface request*, and lists every **bridge assumption (H1…Hn)** that connects the two. |
+| **2. Independent, non-voting Chair** | The Chair moderates, verifies disputed facts from **primary sources**, keeps a **claim ledger**, and audits the verdict. The Chair never votes and never takes a seat. |
+| **3. Five-tier evidence rubric** | Every factual claim carries a source link, a date and one of five tags: `Independent Benchmark` / `Single Test` / `Vendor Claim` / `First-Principles Inference` / `Unverified`. Unverified claims cannot carry a decision. |
+| **4. Anti-sycophancy checks** | Round 1 is blind. Every change of mind is logged with its reason; groundless conformity is rejected. |
+| **5. Proposition-by-proposition supermajority** | Each actionable proposition is voted on separately (e.g. ≥ 4/5). Minority dissent is preserved in the verdict, and "Not Passed" is a valid outcome. |
+| **6. Honest coverage** | Every verdict ends with *Coverage Boundaries & Unverified Items*. Missing seats are logged, never silently substituted. |
+
+### The flow
+
+```mermaid
+flowchart TD
+    A[User decision] --> B[Grill-me alignment<br/>underlying need + hard constraints<br/>+ bridge assumptions H1..Hn]
+    B -->|user confirms baseline| C[Unified Brief]
+    C --> D1[Seat 1]
+    C --> D2[Seat 2]
+    C --> D3[Seat 3]
+    C --> D4[Seat 4]
+    C --> D5[Seat 5]
+    D1 & D2 & D3 & D4 & D5 --> E[Round 1: independent blind review]
+    E --> F[Chair fact-check from primary sources<br/>claim ledger + 5-tier evidence]
+    F --> G[Anonymous cross-examination<br/>max 3 rounds, sycophancy check]
+    G --> H[Verdict audit<br/>bridge assumptions tested, red team,<br/>pre-mortem, coverage matrix]
+    H -->|audit fails| F
+    H -->|audit passes| I[Proposition-by-proposition<br/>supermajority vote - Chair never votes]
+    I --> J[Verdict + minority dissent<br/>+ coverage boundaries + next steps]
+```
+
+---
+
+## Comparison with related projects
+
+Compared on what each project's README documents (checked 2026-12-13; stars are approximate and will drift). "Not documented" means we did not find it stated, not that it is absent in the code. Please open an issue if we got something wrong.
+
+| Project | Form | Models / access | Blind round | Anonymous peer review | Chair independent of voting | Primary-source fact-check | Bridge-assumption audit | Supermajority + dissent |
+|---|---|---|---|---|---|---|---|---|
+| [karpathy/llm-council](https://github.com/karpathy/llm-council) (~27.6k★) | Local web app | Real models via OpenRouter API | Yes | Yes (ranking) | Chairman synthesises | Not documented | Not documented | Not documented |
+| [0xNyk/council-of-high-intelligence](https://github.com/0xNyk/council-of-high-intelligence) (~5k★) | Agent skill / plugin | 18 personas; routes across several CLIs | Yes | Cross-examination | Coordinator | Evidence labels (FACT / INFERENCE / ASSUMPTION / UNKNOWN) | Not documented | Preserves dissent, kill criteria |
+| [aiwithremy/claude-skills-llm-council](https://github.com/aiwithremy/claude-skills-llm-council) (~3.6k★) | Claude skill | One model, 5 thinking lenses | Yes | Yes | Chairman synthesises | Not documented | "First principles" lens only | Chairman may overrule majority |
+| [focuslead/ai-council-framework](https://github.com/focuslead/ai-council-framework) | Methodology | 3+ models, manual or API | Yes | Debate rounds (max 3) | PM does not vote | Web-search verification, zero-context "fresh eyes" check | Not documented | Confidence-weighted; protects dissent |
+| [jumas45/no-api-llm-council](https://github.com/jumas45/no-api-llm-council) | Chrome extension | Drives ChatGPT / Claude / Gemini web UIs | Yes | Yes | Chairman synthesises | Not documented | Not documented | Not documented |
+| [vaddisrinivas/tab-council](https://github.com/vaddisrinivas/tab-council) | Chrome extension | Your open AI tabs | Yes | Critique rounds | Judge role | Not documented | Not documented | Ratify / Veto |
+| [cyberxuan-XBX/crossexam](https://github.com/cyberxuan-XBX/crossexam) | Protocol + CLI | CLI agents, API, or web-chat via clipboard | Sealed claims | Cross-examination with evidence | Moderator | Claims verified by running commands | Not documented | Disagreement table |
+| [harshilmathur/autodecision](https://github.com/harshilmathur/autodecision) | Claude skill | Sub-agent personas | Yes | Yes | Judge | Web research for grounding | User reviews assumptions before running | Ranges, sensitivity analysis |
+| **This project** | Protocol + skills + prompts | Real models via free web chats, your own accounts | Yes | Yes | **Chair never votes, audits primary sources** | **Claim ledger + 5-tier evidence** | **H1…Hn verified, then frame is broken if they fail** | **Per-proposition ≥ 4/5, dissent preserved** |
+
+Where others are stronger: if you want a polished app, use one of the apps above. If you want browser automation, see the extensions. If you want executable verification of code claims, see CrossExam. This project is intentionally text-first.
+
+---
+
+## Quick start
+
+### A. Manual copy-paste (zero install, zero code)
+
+1. Open 3–5 free chatbots in separate tabs, signed in with your own accounts.
+2. Run [`prompts/01-grill-me-alignment.md`](prompts/01-grill-me-alignment.md) in any one assistant to produce your **Unified Brief** ([`templates/unified-brief.md`](templates/unified-brief.md)).
+3. Paste [`prompts/02-round1-blind-brief.md`](prompts/02-round1-blind-brief.md) + your brief into each seat **separately**.
+4. Verify decisive facts yourself (or with an assistant acting as Chair) and fill in [`templates/claim-ledger.md`](templates/claim-ledger.md).
+5. Anonymise Round 1 answers and run [`prompts/03-round2-anonymous-crossexam.md`](prompts/03-round2-anonymous-crossexam.md).
+6. Run the audit in [`prompts/04-chair-verdict-audit.md`](prompts/04-chair-verdict-audit.md).
+7. Collect votes with [`prompts/05-proposition-vote.md`](prompts/05-proposition-vote.md) and tally them in [`templates/vote-tally.md`](templates/vote-tally.md).
+
+A full worked example is in [`examples/worked-example-local-vs-saas.md`](examples/worked-example-local-vs-saas.md) (entirely fictional).
+
+### B. As an agent skill
+
+The skills live in [`skills/`](skills/) and follow the common `SKILL.md` format (YAML front matter with `name` and `description`, then Markdown instructions). Copy the three folders into your agent's skills directory.
+
+| Agent | Where to put the folders |
+|---|---|
+| **Grok Bot** | Import the three `SKILL.md` files as shared skills (names: `getting-started`, `grill-me`, `ai-decision-council-protocol`). |
+| **Claude Code** | `~/.claude/skills/<name>/SKILL.md` (user-level) or `.claude/skills/<name>/SKILL.md` (project-level). |
+| **Cursor** | Your Cursor skills / rules directory for agent skills, or paste the content of the `SKILL.md` as a project rule. |
+| **Codex CLI** | Put the content into your project `AGENTS.md`, or your Codex skills directory if you use one. |
+| **Gemini CLI** | Put the content into `GEMINI.md` or your Gemini CLI extensions/context directory. |
+
+Directory conventions change between tools and versions; check your tool's documentation. The skills are plain Markdown and do not depend on a specific runtime.
+
+Then say: *"Run the AI Decision Council on this decision: …"* and the agent will start with `getting-started` and `grill-me`.
+
+### Seats
+
+Default panel: ChatGPT, Claude, Gemini, DeepSeek, Manus (free web versions). You may choose any set of 3 or more. Thresholds scale with the number of seats that actually responded: 5 seats → ≥ 4/5, 4 seats → ≥ 3/4, 3 seats → 3/3, fewer than 3 → no formal verdict.
+
+---
+
+## Repository map
+
+```text
+README.md                              this file
+PROTOCOL.md                            the full 11-clause operating protocol
+skills/getting-started/SKILL.md        2-minute onboarding
+skills/grill-me/SKILL.md               pre-council need alignment + bridge assumptions
+skills/ai-decision-council-protocol/   the Chair's operating protocol as a skill
+prompts/                               five copy-paste prompts for manual use
+templates/                             unified brief, claim ledger, vote tally
+examples/                              fully fictional end-to-end worked example
+CONTRIBUTING.md                        how to contribute
+LICENSE                                MIT
+```
+
+---
+
+## Limitations (read this)
+
+- **Consensus is not truth.** All models can share the same wrong belief. The protocol reduces this risk (cross-vendor seats, primary-source audit) but cannot remove it.
+- **It is a protocol, not a benchmark.** We have not run controlled studies showing that it beats a single strong model at equal cost. Treat the claims as design intent. We would welcome an evaluation PR.
+- **Free tiers are limited.** Free web chats have rate limits, shorter context, and weaker model variants than paid tiers. Seats may be unavailable; the protocol logs absent seats honestly instead of faking them.
+- **Terms of service.** Driving chat websites with automation may violate a provider's terms. This project does not ship automation. If your agent operates a browser for you, you are responsible for complying with each site's terms.
+- **Privacy is a practice, not a guarantee.** De-identification is done by you or your agent. Free web chats may retain or train on your inputs depending on each provider's settings; check them and keep sensitive data out.
+- **Cost and time.** A full council takes many turns. Use it only for decisions that are high-impact, costly, or hard to reverse. For everyday questions, just ask one model.
+- **Not professional advice.** Nothing here is medical, legal, tax or investment advice.
+
+## Acknowledgements
+
+Inspired by [karpathy/llm-council](https://github.com/karpathy/llm-council) and the multi-agent debate and LLM-jury research it builds on, and by the projects in the comparison table. Thanks to everyone working in this space.
+
+## License
+
+[MIT](LICENSE) © 2026 hanadrienli-max
